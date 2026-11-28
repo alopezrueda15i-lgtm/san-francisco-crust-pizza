@@ -1,6 +1,10 @@
 [build]
+  base = "San_Francisco_Crust_Pizza_Publicacion (1)"
   publish = "public"
-  functions = "netlify/functions"
+
+[functions]
+  directory = "netlify/functions"
+
 [[redirects]]
   from = "/api/assistant"
   to = "/.netlify/functions/assistant"
