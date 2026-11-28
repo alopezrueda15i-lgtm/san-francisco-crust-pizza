@@ -10,7 +10,7 @@ Opción gráfica con GitHub y Netlify:
 
 1. Crea un repositorio de GitHub y sube los elementos de esta carpeta manteniendo la estructura: `public/index.html`, `netlify/functions/assistant.mjs`, `netlify.toml`. Puedes crear los archivos y carpetas desde la interfaz de GitHub; no subas los Excel originales ni ninguna clave. El archivo de instrucciones es opcional.
 2. En https://app.netlify.com/ crea un proyecto importando ese repositorio (Add new project / Import an existing project). Autoriza el acceso al repositorio. El archivo `netlify.toml` define el directorio de publicación y la función. No es necesario instalar dependencias ni introducir un comando de compilación.
-3. En la configuración del proyecto, abre Environment variables. Añade `OPENAI_API_KEY` como secreto de servidor, con ámbito Functions si existe esa opción. Obtén una clave de un proyecto de API en https://platform.openai.com/api-keys. La API tiene facturación separada de la suscripción de ChatGPT. Opcional: configura `OPENAI_MODEL` con un modelo al que tenga acceso tu cuenta (predeterminado: `gpt-4.1-mini`). No compartas la clave con compañeros ni la pongas en el HTML o el repositorio.
+3. Guarda `GROQ_API_KEY` como secreto de servidor en el proyecto de Netlify, con ámbito Functions si existe esa opción. La clave se obtiene en https://console.groq.com/keys. La función usa el modelo `openai/gpt-oss-120b` en GroqCloud. No pongas la clave en el HTML ni en el repositorio.
 4. Despliega (o vuelve a desplegar tras crear la variable). Copia la dirección HTTPS del proyecto que Netlify te proporcione, por ejemplo `https://nombre-elegido.netlify.app` (ejemplo, no es una dirección ya creada).
 5. Abre el enlace en incógnito. Verifica que el dashboard aparece sin inicio de sesión y que el asistente confirma que el servicio está configurado y responde con datos del dashboard. Utiliza ese enlace en el documento de la práctica.
 
@@ -33,7 +33,8 @@ Referencias oficiales:
 - https://docs.netlify.com/manage/projects/add-new-project/
 - https://docs.netlify.com/build/functions/get-started/
 - https://docs.netlify.com/build/functions/environment-variables/
-- https://developers.openai.com/api/reference/resources/responses/methods/create
+- https://console.groq.com/docs/api-reference
+- https://console.groq.com/docs/rate-limits
 
 ## 3. Validación de la práctica
 
@@ -49,4 +50,4 @@ Con los tres archivos originales y sin filtros deben obtenerse los siguientes re
 
 ## 4. Seguridad y coste
 
-La función llama realmente a la API de OpenAI, con los indicadores agregados, y mantiene la clave en el servidor. No se ha probado una respuesta del modelo en vivo porque requiere una cuenta API configurada. La comprobación de disponibilidad verifica que existe la variable, no que haya saldo ni acceso al modelo. Limita el gasto y el uso de la clave con un proyecto dedicado y controles de cuota/uso del proveedor; una URL pública permite que visitantes realicen consultas que pueden generar costes. Antes de entregar, confirma saldo, modelo, funcionamiento de la URL y que el alojamiento no tenga protección de acceso. La publicación real requiere una cuenta de alojamiento; el proyecto no está desplegado por sí solo.
+La función envía indicadores agregados a GroqCloud y mantiene la clave en el servidor. Conserva los filtros, el período y los indicadores generales y acota el detalle de las tablas, el historial y la respuesta para reducir el consumo de la cuota gratuita. `GET /api/assistant` comprueba que la clave está configurada; no valida la clave ni el acceso al modelo. Para comprobar ambos, abre el asistente en el sitio publicado y envía una pregunta: `POST /api/assistant` debe devolver una respuesta en `answer`. Las consultas al sitio público comparten la cuota de la cuenta de GroqCloud.
